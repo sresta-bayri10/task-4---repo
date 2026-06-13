@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quote Generator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #141e30, #243b55);
+            color: white;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .container {
+            width: 600px;
+            background: white;
+            color: black;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px black;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e88e5;
+        }
+
+        .quote-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .quote {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .author {
+            color: #555;
+            margin-top: 10px;
+        }
+
+        a button {
+            width: 100%;
+            padding: 12px;
+            background: #1e88e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .history {
+            margin-top: 25px;
+        }
+
+        .history-item {
+            background: #f1f1f1;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .history-item p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💡 Random Quote Generator</h1>
+
+    <a href="/generate">
+        <button>Generate New Quote</button>
+    </a>
+
+    {% if quote %}
+    <div class="quote-box">
+        <p class="quote">"{{ quote }}"</p>
+        <p class="author">- {{ author }}</p>
+    </div>
+    {% endif %}
+
+    <div class="history">
+        <h2>Quote History</h2>
+
+        {% for item in history %}
+        <div class="history-item">
+            <p>"{{ item[1] }}"</p>
+            <p><b>- {{ item[2] }}</b></p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
